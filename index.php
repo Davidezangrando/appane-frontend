@@ -23,13 +23,12 @@ $chiusura   = getChiusuraOrdini($menu);
 
     <!-- === BANNER STATO ORDINI === -->
     <?php if ($menuAperto): ?>
-        <?php $chiusuraISO = $chiusura->format('c'); ?>
         <div class="banner-aperto d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 mb-4">
             <div>
                 <span class="badge bg-success fs-6 me-2"><i class="bi bi-unlock-fill"></i> Ordini aperti</span>
                 <span class="text-dark">Hai tempo fino a <strong><?= formatDataOra($chiusura) ?></strong></span>
             </div>
-            <div id="countdown" data-deadline="<?= htmlspecialchars($chiusuraISO) ?>" class="countdown-box px-3 py-2">
+            <div id="countdown" data-deadline="<?= htmlspecialchars(date('c', strtotime($chiusura))) ?>" class="countdown-box px-3 py-2">
                 <!-- Popolato da JS -->
             </div>
         </div>
@@ -72,11 +71,11 @@ $chiusura   = getChiusuraOrdini($menu);
                         </div>
 
                         <div class="card-body d-flex flex-column">
-                            <h6 class="card-title mb-1"><?= sanitize($prod['NomeProdotto']) ?></h6>
+                            <h6 class="card-title mb-1"><?= htmlspecialchars($prod['NomeProdotto']) ?></h6>
 
                             <?php if (!empty($prod['Descrizione'])): ?>
                                 <p class="card-text text-muted small flex-grow-1">
-                                    <?= sanitize($prod['Descrizione']) ?>
+                                    <?= htmlspecialchars($prod['Descrizione']) ?>
                                 </p>
                             <?php else: ?>
                                 <div class="flex-grow-1"></div>
@@ -88,7 +87,6 @@ $chiusura   = getChiusuraOrdini($menu);
 
                             <?php if ($menuAperto): ?>
                                 <form action="<?= SITE_URL ?>/carrello/aggiungi.php" method="POST" class="mt-1">
-                                    <?= csrfField() ?>
                                     <input type="hidden" name="prodotto_id" value="<?= (int)$prod['idProdotto'] ?>">
                                     <input type="hidden" name="menu_id"     value="<?= (int)$menu['idMenu'] ?>">
                                     <div class="d-flex gap-1">
